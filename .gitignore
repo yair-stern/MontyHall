@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+
+# Test results
+TestResults/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Personal notes, not for the public repo
+docs/LEARNER.md

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MontyHall.Core/MontyHall.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MontyHall.Core.Tests/MontyHall.Core.Tests.csproj" />
+  </Folder>
+</Solution>
