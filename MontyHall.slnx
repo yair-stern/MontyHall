@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MontyHall.Api/MontyHall.Api.csproj" />
     <Project Path="src/MontyHall.Core/MontyHall.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
