@@ -45,13 +45,41 @@ public sealed class Game
     }
 
     /// <summary>
-    /// Creates a game with a known car door (for example, loaded from the DB).
+    /// Creates a new game with a known car door.
     /// The random source is used only when the host has two goats to choose from.
     /// </summary>
     public Game(int carDoor, Random random)
+        : this(carDoor, firstChoice: null, openedDoor: null, switched: null, random)
+    {
+    }
+
+    /// <summary>
+    /// Restores a game at any step from saved state (for example, a DB row).
+    /// Null fields mean that step has not happened yet. Inconsistent state throws.
+    /// </summary>
+    public Game(int carDoor, int? firstChoice, int? openedDoor, bool? switched, Random random)
     {
         EnsureValidDoor(carDoor, nameof(carDoor));
+
+        if (firstChoice is int first)
+            EnsureValidDoor(first, nameof(firstChoice));
+
+        if (openedDoor is int opened)
+        {
+            if (!firstChoice.HasValue)
+                throw new ArgumentException("A door cannot be opened before the first choice.", nameof(openedDoor));
+            EnsureValidDoor(opened, nameof(openedDoor));
+            if (opened == firstChoice || opened == carDoor)
+                throw new ArgumentException("The opened door must be a goat door the player did not choose.", nameof(openedDoor));
+        }
+
+        if (switched.HasValue && !openedDoor.HasValue)
+            throw new ArgumentException("A decision cannot be made before a goat door is opened.", nameof(switched));
+
         CarDoor = carDoor;
+        FirstChoice = firstChoice;
+        OpenedDoor = openedDoor;
+        Switched = switched;
         _random = random;
     }
 
