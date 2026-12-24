@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using MontyHall.Api.Data;
-using MontyHall.Core;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +15,7 @@ builder.Services.AddDbContext<MontyHallDbContext>(options =>
 var app = builder.Build();
 
 // On startup: create the database if it does not exist,
-// and make sure there is one open game waiting for the player.
+// and make sure there is one unfinished game waiting for the player.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MontyHallDbContext>();
@@ -24,7 +23,7 @@ using (var scope = app.Services.CreateScope())
 
     if (!db.Games.Any(g => g.Won == null))
     {
-        db.Games.Add(new GameRecord { CarDoor = Game.Start(Random.Shared).CarDoor });
+        db.Games.Add(GameRecord.NewGame());
         db.SaveChanges();
     }
 }
